@@ -36,7 +36,7 @@ npm install --global @jiguang_organization/cli @jiguang_organization/product-jpu
 jiguang-cli doctor --json
 ```
 
-当前文档对应 **0.1.2-beta.2**（预发布版本）。CLI 与 JPush 产品包按同一配套版本安装。[查看完整步骤 →](/guide/getting-started)
+CLI 与 JPush 产品包按同一配套版本安装，发行状态以官方 npm 记录为准。[查看完整步骤 →](/guide/getting-started)
 
 ## 选择你的使用方式
 
