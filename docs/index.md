@@ -1,9 +1,9 @@
 ---
 layout: home
 hero:
-  name: 极光 AI 开发者工具
-  text: CLI 与 Skill，一站开始
-  tagline: 安装极光工具，连接 AI 助手，查阅官方指南。从 SDK 集成诊断到推送数据查询，每一步都有依据。
+  name: 极光 AI 工具
+  text: 极光 AI 产品工具集
+  tagline: 提供开发、集成与运营相关的 AI 产品和工具。探索当前产品，查阅官方指南，选择适合你的工具。
   actions:
     - theme: brand
       text: 快速开始
@@ -22,6 +22,10 @@ features:
     details: 生成发送摘要，明确确认后提交一次；提交结果与设备送达分别核验。
     link: /guide/push
 ---
+
+## 当前产品
+
+[Jiguang CLI Skill](https://github.com/jiguang-ai/jiguang-cli) 提供工具安装、登录授权、升级与产品包管理说明；[Jiguang Skill](https://github.com/jiguang-ai/jiguang-skill) 提供 JPush SDK 集成诊断、官方资料查询和推送数据工作流。
 
 ## 从安装开始
 
