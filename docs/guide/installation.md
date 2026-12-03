@@ -15,7 +15,7 @@ node --version
 npm --version
 ```
 
-本页对应 `0.1.2-beta.2`。该版本仍带预发布标识；不要将其描述为稳定正式版。
+发行版本与发布状态以官方 npm 记录为准；带预发布标识的版本不应视为稳定正式版。
 
 ## 全局安装
 
@@ -23,10 +23,10 @@ npm --version
 npm install --global @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
 ```
 
-CLI 提供宿主、授权与管理功能；JPush 产品包提供业务能力。两个包使用同一配套版本。需要复现本文版本时：
+CLI 提供宿主、授权与管理功能；JPush 产品包提供业务能力。两个包使用同一配套版本。安装命令：
 
 ```sh
-npm install --global @jiguang_organization/cli@0.1.2-beta.2 @jiguang_organization/product-jpush@0.1.2-beta.2 --registry=https://registry.npmjs.org/
+npm install --global @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
 ```
 
 包或版本不存在时停止并核对官方记录，不自动改源或降级。保留正常安装脚本；安装会准备内置 Skill。权限不足时使用下方专用目录方式，不直接提权覆盖系统目录。
