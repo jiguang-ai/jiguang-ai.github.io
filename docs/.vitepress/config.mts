@@ -2,19 +2,22 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '极光 AI 开发者工具',
-  description: '极光 CLI 与 Skill 官方文档中心：安装、授权、SDK 集成诊断与推送数据查询。',
+  title: '极光 AI 工具',
+  description: '极光 AI 产品工具集，提供开发、集成与运营相关的 AI 产品和工具。',
   base: '/',
   cleanUrls: true,
   head: [['meta', { name: 'theme-color', content: '#087f74' }]],
   themeConfig: {
-    siteTitle: '极光 AI 开发者工具',
+    logo: { src: '/jiguang-logo.png', alt: '极光官方标识' },
+    siteTitle: '极光 AI 工具',
     nav: [
+      { text: '极光官网', link: 'https://www.jiguang.cn/' },
+      { text: '开发者文档', link: 'https://docs.jiguang.cn/jpush' },
       { text: '指南', link: '/guide/getting-started', activeMatch: '/guide/' },
       { text: '命令参考', link: '/reference/commands', activeMatch: '/reference/' },
       { text: 'Skill', link: 'https://github.com/jiguang-ai/jiguang-skill' }
     ],
-    socialLinks: [{ icon: 'github', link: 'https://github.com/jiguang-ai/jiguang-cli' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/jiguang-ai' }],
     sidebar: [
       { text: '开始使用', items: [
         { text: '快速开始', link: '/guide/getting-started' },
