@@ -30,7 +30,12 @@
   background: radial-gradient(ellipse at 88% 18%, rgba(60, 100, 240, .19), transparent 52%), linear-gradient(125deg, #101b2c 0%, #14223b 55%, #1b2343 100%);
   border-bottom-color: #263957;
 }
+.VPHero .container { justify-content: center; }
+.VPHero .main { max-width: 960px; margin: 0 auto; text-align: center; }
+.VPHero .name, .VPHero .text { max-width: none; }
 .VPHero .name { letter-spacing: -.05em; }
+.VPHero .tagline { margin: 0 auto; }
+.VPHero .actions { justify-content: center; }
 .VPHero .tagline { max-width: 640px; line-height: 1.65; }
 .VPNavBarTitle .logo { width: 32px; height: 32px; object-fit: contain; }
 .VPFeature { border-color: var(--vp-c-divider); background: var(--vp-c-bg-soft); }
