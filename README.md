@@ -1,6 +1,6 @@
-# 极光 AI 开发者工具文档中心
+# 极光 AI 工具文档中心
 
-面向 Jiguang CLI 与 Jiguang Skill 的统一官方文档。
+极光 AI 产品工具集的统一官方文档，提供开发、集成与运营相关的 AI 产品和工具。当前提供 Jiguang CLI 与 Jiguang Skill 指南。
 
 [在线文档](https://jiguang-ai.github.io/) · [组织主页](https://github.com/jiguang-ai) · [CLI Skill](https://github.com/jiguang-ai/jiguang-cli) · [Jiguang Skill](https://github.com/jiguang-ai/jiguang-skill) · [官网开发者文档](https://docs.jiguang.cn/jpush)
 
