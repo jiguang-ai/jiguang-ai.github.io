@@ -6,7 +6,10 @@ export default defineConfig({
   description: '极光 AI 产品工具集，提供开发、集成与运营相关的 AI 产品和工具。',
   base: '/',
   cleanUrls: true,
-  head: [['meta', { name: 'theme-color', content: '#087f74' }]],
+  head: [
+    ['meta', { name: 'theme-color', content: '#007dec' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/jiguang-logo.png' }]
+  ],
   themeConfig: {
     logo: { src: '/jiguang-logo.png', alt: '极光官方标识' },
     siteTitle: '极光 AI 工具',
