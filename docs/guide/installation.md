@@ -23,11 +23,7 @@ npm --version
 npm install --global @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
 ```
 
-CLI 提供宿主、授权与管理功能；JPush 产品包提供业务能力。两个包使用同一配套版本。安装命令：
-
-```sh
-npm install --global @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
-```
+CLI 提供宿主、授权与管理功能，JPush 产品包提供业务能力。两个包使用同一配套版本。
 
 包或版本不存在时停止并核对官方记录，不自动改源或降级。保留正常安装脚本；安装会准备内置 Skill。权限不足时使用下方专用目录方式，不直接提权覆盖系统目录。
 
@@ -54,7 +50,7 @@ Windows PowerShell / CMD：
 .\node_modules\.bin\jiguang-cli.cmd --version
 ```
 
-后续命令均使用这个本地入口；从其它目录调用时使用绝对路径。项目本地安装仅改变 npm 包位置，用户状态与 Skill 仍位于 `~/.jiguang-cli/`，需要相应权限。
+后续命令均使用这个本地入口；从其它目录调用时使用绝对路径。项目本地安装仅改变 npm 包位置，用户状态与 Skill 仍位于 `~/.jiguang-cli/`，需要相应权限。 本地版本更新使用原专用目录的 npm 命令，详见[按原安装方式更新](./maintenance.md#按原安装方式更新)。
 
 ## 验证安装
 
