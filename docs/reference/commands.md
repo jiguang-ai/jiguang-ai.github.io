@@ -12,7 +12,7 @@ jiguang-cli schema --json
 jiguang-cli schema 'jpush stats get' --json
 ```
 
-叶命令的 schema 描述输入、输出、读写性质与本地/远程位置。帮助与 schema 不执行业务查询或发送消息。
+叶命令的 schema 描述输入、输出、读写性质与本地/远程位置。帮助与 schema 不执行业务查询或发送消息。配置、产品目录、缓存状态、自检和 Skill 位置等常用宿主命令附有可执行示例，例如 `jiguang-cli schema "product list" --json`。
 
 ## 宿主管理
 
@@ -50,6 +50,7 @@ jiguang-cli schema 'jpush stats get' --json
 | `jpush messages lifecycle` | 指定设备链路 | AppKey、MSGID、RID；可能消耗额度 |
 | `jpush reports push` / `users` / `api-calls` | 近七天报表 | AppKey、账号权限 |
 | `jpush push send` | 单设备发送摘要与提交 | AppKey、RID；提交需精确摘要确认 |
+| `jpush push receipt` | 本地单设备提交回执 | 已提交的摘要 ID |
 | `jpush docs search` / `read` | 官网资料 | 无需登录；读取按帮助传参 |
 | `jpush knowledge search` | 诊断知识 | 无需登录 |
 | `jpush updates check` | 公开资料变化 | 在线需显式配置 |
