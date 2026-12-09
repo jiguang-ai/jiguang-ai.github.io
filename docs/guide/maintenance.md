@@ -1,24 +1,28 @@
 # 升级与卸载
 
-## 检查与升级
+## 按原安装方式更新
 
-```sh
-jiguang-cli upgrade --check --json
-jiguang-cli upgrade --dry-run --json
-jiguang-cli upgrade
-```
+| 当前安装方式 | 更新入口 | 验证与恢复 |
+| --- | --- | --- |
+| 全局 npm | `jiguang-cli upgrade --check --json` → `jiguang-cli upgrade --dry-run --json` → 确认后执行 `jiguang-cli upgrade` | 核对返回的安装目录和配套包。部分失败时先看 `completedGroups` 和 `observedGroups`，按回读结果使用原版本或可信交付包恢复。 |
+| 项目本地 npm | 回到原专用目录，使用下方本地 npm 命令 | 用原 `node_modules/.bin/jiguang-cli` 入口验证；Windows 使用 `.cmd`。需要回退时在同一目录重装成套原版本。项目本地安装按原 npm 路径更新，整套升级仅面向已确认的全局布局。 |
+| CLI 受管产品 | 使用原宿主入口。全局宿主的整套升级计划会列出已存在的受管产品；项目宿主按原 npm 路径更新后，用 `product install jpush --json` 装入匹配版本 | 用宿主执行 `product list --json` 和 `doctor --json`。失败时先核对受管目录实际状态；避免用同层全局包掩盖受管版本问题。 |
+| 独立 Skill 或其私有运行时 | 使用原 Skill 的 `runtime.mjs upgrade --check`，按返回计划确认后更新 | 重新加载 Skill 后运行其 `runtime.mjs check`。若中断导致原入口缺失，使用计划中的 `recoveryProgram` 和 `recoveryReceipt`。 |
+| 应用市场 Skill | 从原市场更新 | 更新后重新加载平台 Skill，再检查实际版本与运行时。恢复按原市场渠道办理。 |
 
-先检查版本与来源，再查看计划，确认后执行。版本提醒不代表安装授权。正常升级保留账号和配置；升级后核对版本、产品和 Skill，并重新加载 Agent。
-
-也可沿原 npm 安装方式更新两个配套包：
+全局安装也可沿原 npm 路径更新两个配套包：
 
 ```sh
 npm install --global @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
 ```
 
-不要混装不同配套版本。本地安装则回到原专用目录，使用原本地入口验证。不要为升级清空 `~/.jiguang-cli/`。
+项目本地安装在原专用目录运行：
 
-当前不提供受管 Skill 自动更新；独立或商店来源按原分发渠道处理，不覆盖商店文件。
+```sh
+npm install @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
+```
+
+安装后以同一个实际入口核对 `--version`、`product list --json`、`skills list --json` 和 `doctor --json`，再重新加载 Agent。回退时替换为已验证的相同配套版本或原交付包，保留账号与 `~/.jiguang-cli/` 配置。更新提醒本身不授予安装授权。当前不提供受管 Skill 自动更新。
 
 ## 卸载
 
