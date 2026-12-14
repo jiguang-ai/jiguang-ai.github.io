@@ -47,3 +47,7 @@ npm uninstall --global @jiguang_organization/cli @jiguang_organization/product-j
 ```
 
 普通 npm 卸载不等于撤销远端授权，也不保证受管 Skill 或状态已清理。按返回结果分别确认，不直接删除整个用户目录。
+
+正式版默认在在线业务成功后更新同一主次版本的稳定补丁。运行 `jiguang-cli auto-update disable` 关闭，`enable` 恢复，`status --json` 查看上次结果。独立 Skill 可通过 `runtime.mjs auto-update` 管理同一策略。市场和只读来源通过原渠道升级。
+
+自动更新遇到临时网络故障时，`auto-update status` 可查看上次检查原因和下次重试时间。自动检查退避一分钟。检测到本地修改时，请先备份修改并恢复原渠道的文件，再执行 `auto-update enable`。旧版空锁会提示核对安装状态，确认原操作结束后可执行 `auto-update enable`、`auto-update run` 恢复。
