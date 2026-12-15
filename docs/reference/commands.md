@@ -14,6 +14,16 @@ jiguang-cli schema 'jpush stats get' --json
 
 叶命令的 schema 描述输入、输出、读写性质与本地/远程位置。帮助与 schema 不执行业务查询或发送消息。配置、产品目录、缓存状态、自检和 Skill 位置等常用宿主命令附有可执行示例，例如 `jiguang-cli schema "product list" --json`。
 
+## 终端和脚本输出
+
+终端中运行 `products`、`skills list`、`skills show <skill>`、`cache status` 或 `jpush knowledge search` 可直接阅读中文结果。运行 `--help` 从命令组逐层查看用法、参数和示例。
+
+`--json` 在终端中缩进两空格，通过管道或写入文件时使用原有的单行格式。需要保存多行 JSON 时，将 `--pretty` 紧跟在末尾的 `--json` 后面：
+
+```sh
+jiguang-cli products --json --pretty > products.json
+```
+
 ## 宿主管理
 
 | 命令 | 用途 |
@@ -30,6 +40,9 @@ jiguang-cli schema 'jpush stats get' --json
 | `auth login start --json` | Agent 分阶段授权入口 |
 | `auth status --json` | 验证当前账号访问 |
 | `auth logout --json` | 清理本地并尽力撤销远端授权 |
+| `auto-update status` | 在终端查看稳定补丁策略、最近结果及暂停原因。脚本可加 `--json` |
+| `auto-update disable` / `auto-update enable` | 持久关闭或恢复自动更新，CLI 和独立 Skill 共享 |
+| `auto-update run --json` | 按策略检查并更新，适用于外部调度 |
 | `upgrade --check --json` | 检查新版，不执行安装 |
 | `upgrade --dry-run --json` | 查看升级计划 |
 
