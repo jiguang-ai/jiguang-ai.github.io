@@ -22,7 +22,7 @@ npm install --global @jiguang_organization/cli @jiguang_organization/product-jpu
 npm install @jiguang_organization/cli @jiguang_organization/product-jpush --registry=https://registry.npmjs.org/
 ```
 
-安装后以同一个实际入口核对 `--version`、`product list --json`、`skills list --json` 和 `doctor --json`，再重新加载 Agent。回退时替换为已验证的相同配套版本或原交付包，保留账号与 `~/.jiguang-cli/` 配置。更新提醒本身不授予安装授权。当前不提供受管 Skill 自动更新。
+安装后以同一个实际入口核对 `--version`、`product list --json`、`skills list --json` 和 `doctor --json`，再重新加载 Agent。回退时替换为已验证的相同配套版本或原交付包，保留账号与 `~/.jiguang-cli/` 配置。手动回退后可用 `auto-update status --json` 核对更新策略。
 
 ## 卸载
 
@@ -48,6 +48,6 @@ npm uninstall --global @jiguang_organization/cli @jiguang_organization/product-j
 
 普通 npm 卸载不等于撤销远端授权，也不保证受管 Skill 或状态已清理。按返回结果分别确认，不直接删除整个用户目录。
 
-正式版默认在在线业务成功后更新同一主次版本的稳定补丁。运行 `jiguang-cli auto-update disable` 关闭，`enable` 恢复，`status --json` 查看上次结果。独立 Skill 可通过 `runtime.mjs auto-update` 管理同一策略。市场和只读来源通过原渠道升级。
+正式版默认在在线业务成功后投递后台任务，业务不等待版本查询或安装。后台准备同一主次版本的稳定补丁，在可安全切换时生效。已开始的业务继续使用原版本，独立目录会等现有调用结束后切换。全局 npm 的原始入口保留，CLI 和 MCP 命令随后从当前用户的已验证版本目录运行。直接导入 npm 包及 npm 的版本清单仍对应物理安装。目标补丁需支持版本目录启动。已运行的 MCP 会话继续使用原版本，新会话使用已切换的版本。另有单独受管产品的全局安装可从状态查看手动更新提示。运行 `jiguang-cli auto-update disable` 关闭，`enable` 恢复，`status --json` 查看上次结果。独立 Skill 可通过 `runtime.mjs auto-update` 管理同一策略。市场和只读来源通过原渠道升级。
 
 自动更新遇到临时网络故障时，`auto-update status` 可查看上次检查原因和下次重试时间。自动检查退避一分钟。检测到本地修改时，请先备份修改并恢复原渠道的文件，再执行 `auto-update enable`。旧版空锁会提示核对安装状态，确认原操作结束后可执行 `auto-update enable`、`auto-update run` 恢复。

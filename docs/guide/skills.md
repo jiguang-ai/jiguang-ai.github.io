@@ -51,6 +51,6 @@ jiguang-cli product remove jpush --json
 
 ## 升级与来源
 
-安装新版 CLI 时按随包规则准备受管 Skill；升级后重新加载 Agent。当前不提供受管 Skill 自动更新。独立分发包或商店入口按其随包说明及原渠道管理，不用 CLI 覆盖商店目录。本仓库当前提供官方 CLI 受管安装入口，不提供市场 ZIP 下载。
+安装新版 CLI 时按随包规则准备受管 Skill；升级后重新加载 Agent。支持后台更新的正式 CLI 会连同补丁更新已安装且仍来自官方 npm 的受管 Skill。手动卸载的 Skill 保持卸载。独立分发包或商店入口按其随包说明及原渠道管理，不用 CLI 覆盖商店目录。本仓库当前提供官方 CLI 受管安装入口，不提供市场 ZIP 下载。
 
 [升级与卸载](./maintenance.md) · [Jiguang Skill 官方入口](https://github.com/jiguang-ai/jiguang-skill)。
