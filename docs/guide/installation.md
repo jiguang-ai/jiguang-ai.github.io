@@ -65,3 +65,5 @@ jiguang-cli doctor --json
 JPush 任务要求产品为 `installed: true`；Skill 列表应包含 `jiguang-cli` 与 `jiguang-skill`。自检的 `passed` 只证明本地安装与模块加载，账号授权和远程调用另行核验。安装结束后重新加载 Agent。
 
 找不到命令时重新打开终端，检查全局命令目录是否在 PATH。用 `npm prefix --global` 查看原安装位置。[常见问题](./faq.md)。
+
+Windows 首次安装如提示 `acl-start-timeout`，表示本机权限检查进程未在启动期限内就绪。`acl-request-timeout` 表示该进程已就绪，但权限检查没有及时返回。可在原安装位置重试并保留错误码。
