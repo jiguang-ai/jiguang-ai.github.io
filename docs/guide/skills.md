@@ -30,6 +30,10 @@ jiguang-cli skills install jiguang-skill --json
 
 安装后让 Agent 重新加载 Skill。存在同名非极光入口时不覆盖；`AGENT_SKILL_LINK_SKIPPED` 应核对原来源，不删除其它 Skill。
 
+全局 npm 安装后，可在 `~/.jiguang-cli/state/skill-bootstrap.json` 查看最近一次完成的共享 Skill 安装及各 Agent 的连接结果。若文件不存在或需要查看当前入口状态，请运行 `jiguang-cli doctor --json`。如果入口缺失且来源协调目录有锁，自检会报告 `AGENT_LINK_SOURCE_LOCK_BLOCKED`，并保持只读。
+
+遇到 `SKILL_SOURCE_LOCK_BLOCKED` 时，先等正在运行的安装或来源同步完成，再重试。无法确认锁持有者时，请联系负责该环境的维护者按维护流程处理。
+
 ## 自然语言使用
 
 - “检查这个工程的极光推送集成，先给问题和建议。”

@@ -19,6 +19,10 @@ jiguang-cli jpush knowledge search --query '推送成功但设备没有收到' -
 
 知识命中是候选依据，不代表根因已经确认。检查所需证据、适用平台、建议和限制。需要完全离线时先查该命令帮助并选择 `local` 模式；在线或部分 `auto` 查询会向官方搜索发送脱敏关键词，不应输入秘密。
 
+在只能读取极光状态目录的 Codex 会话中，如果已安装并通过校验的私有运行时可用，可以通过极光 Skill 执行 `jpush knowledge search --mode local` 和 `jpush knowledge status`。将 `--json --pretty` 放在命令末尾可输出多行 JSON。若返回 `SETUP_STATE_NOT_WRITABLE`，以错误中的 `requiredDirectory` 核对需要写入的目录。
+
+通过受信配置更新知识包时，若遇到 `KNOWLEDGE_PACK_INVALID`，可查看 `error.message`，区分缺少或无效的信任配置、签名失败和本地缓存损坏。
+
 ## 版本与公开变更
 
 ```sh
