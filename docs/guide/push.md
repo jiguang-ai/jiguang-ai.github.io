@@ -16,7 +16,7 @@ jiguang-cli jpush push send --help
 jiguang-cli jpush push send --app <AppKey> --rid <RID> --json
 ```
 
-将占位符替换为实际值。首次返回 `submission=confirmation-required`，**尚未发送**。需要自定义标题、正文、平台或消息类型时，按 `--help` 设置后重新生成摘要。
+将占位符替换为实际值。首次返回 `submission=confirmation-required`，**尚未发送**。未提供的标题和正文分别默认为“设备通知”和“这是一条来自极光的设备通知。”。需要自定义标题、正文、平台或消息类型时，按 `--help` 设置后重新生成摘要。
 
 ## 2. 核对并明确确认
 
